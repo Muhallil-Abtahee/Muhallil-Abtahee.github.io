@@ -73,8 +73,10 @@ p{margin:0 0 14px}
 .chip{background:var(--acc-soft);color:var(--acc);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:500}
 .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 44px}
 @media(max-width:760px){.cols2{grid-template-columns:1fr}}
-.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:4px}
-.orgs img{height:70px;width:100%;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;margin-top:4px}
+.orgs figure{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px}
+.orgs img{height:58px;width:100%;object-fit:contain;background:#fff;border-radius:8px;padding:4px 8px}
+.orgs figcaption{font:500 12.5px/1.35 Inter,sans-serif;color:var(--muted);text-align:center;text-wrap:balance}
 .news{list-style:none;margin:0;padding:0;font-size:15.5px}
 .news li{padding:7px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px}
 .news .d{font:600 13px Inter,sans-serif;color:var(--muted);padding-top:3px;white-space:nowrap}
@@ -106,6 +108,37 @@ p{margin:0 0 14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:var(--bg)}
 @media(max-width:820px){.proj{grid-template-columns:1fr}}
+/* project details panel */
+.pd{grid-column:1/-1;margin:2px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px}
+.pd>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;font:600 15px Inter,sans-serif;color:var(--acc);list-style:none}
+.pd>summary::-webkit-details-marker{display:none}
+.pd>summary::after{content:"+";font-size:22px;line-height:1;transition:transform .2s}
+.pd[open]>summary::after{transform:rotate(45deg)}
+.pd>summary:hover{background:var(--acc-soft);border-radius:14px}
+.pd .in{padding:4px clamp(16px,2.4vw,26px) 24px;border-top:1px solid var(--line)}
+.pd h4{margin:20px 0 8px}
+.pd p{margin:0 0 10px;color:var(--ink)}
+.pd ul{margin:4px 0 0;padding-left:20px}
+.pd li{margin:4px 0}
+.facts{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+.facts dt,.facts dd{margin:0;padding:8px 12px;border-top:1px solid var(--line)}
+.facts dt{font:600 13.5px Inter,sans-serif;color:var(--muted);background:var(--card2)}
+.facts dt:first-of-type,.facts dt:first-of-type+dd{border-top:0}
+@media(max-width:560px){.facts{grid-template-columns:1fr}.facts dd{border-top:0;padding-top:0}}
+table.stats{width:100%;border-collapse:collapse;font:14.5px Inter,sans-serif;margin:6px 0 4px}
+.stats th,.stats td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.stats th{background:var(--card2);font-weight:600}
+.stats td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto;max-width:100%}
+.pd{overflow:hidden}
+@media(max-width:560px){table.stats{font-size:12.5px}.stats th,.stats td{padding:6px 6px}}
+.pics.maps button{aspect-ratio:3/4;background:#fff;border:1px solid var(--line)}
+.pics.maps img{object-fit:contain}
+.pics.maps button:hover img{transform:none}
+.pics.wide button{aspect-ratio:16/10;background:#fff;border:1px solid var(--line)}
+.pics.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.pics.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.pics.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.pics.c4,.pics.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.pics.c2{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--muted)}
 /* research projects */
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
 .rcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
@@ -127,11 +160,22 @@ p{margin:0 0 14px}
 .count{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font:500 14px Inter,sans-serif}
 .count b{font-size:22px;color:var(--acc);margin-right:6px}
 ol.pubs{margin:0;padding-left:26px}
-ol.pubs li{margin:0 0 16px;padding-left:4px}
+ol.pubs li{margin:0 0 16px;padding-left:4px;overflow-wrap:anywhere}
 .st{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);margin-left:6px}
 details{margin-top:6px;font-size:15.5px}
 summary{cursor:pointer;color:var(--acc);font:500 14px Inter,sans-serif;min-height:32px;display:inline-flex;align-items:center}
 details p{margin:6px 0 0;color:var(--muted)}
+.pubrow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:start}
+.pubrow>div{align-self:baseline}
+.pubrow .cover{all:unset;cursor:zoom-in;display:block;width:112px;aspect-ratio:3/4.2;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(60,40,20,.10)}
+.pubrow .cover img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pubrow .cover:focus-visible,.figs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pubrow .cover.land{aspect-ratio:16/9}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.figs button{all:unset;cursor:zoom-in;width:118px;height:88px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.figs img{width:100%;height:100%;object-fit:contain;padding:3px}
+@media(max-width:560px){.pubrow{grid-template-columns:76px minmax(0,1fr);gap:12px}.pubrow .cover{width:76px}.figs button{width:92px;height:70px}}
+.edlbl{font:600 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
 /* awards */
 .aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .aw .item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;align-items:start}
@@ -201,26 +245,27 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 
 <section id="about"><div class="card">
 <h2>About Me</h2>
-<p class="sub">Urban and regional planner working between field surveys, GIS and research.</p>
-<p>I am an urban and regional planner based in Dhaka, working as an Urban Planner at Sheltech Consultants (Pvt.) Ltd. I prepare GIS-based master plans for small towns in Bangladesh for the Local Government Engineering Department (LGED). I currently work on the master plans for Kaliganj, Fakirhat and Dumki upazilas under UTMIDP, where I lead a team of ten planners. Before that, I worked on the master plans for Basail and Elenga pourashavas in Tangail, from the first field survey to the final plan.</p>
-<p>Most of my work starts in the field. I have supervised physical feature, socio-economic, traffic, environmental and UAV-based surveys; run participatory rapid appraisal (PRA) sessions, key informant interviews and focus group discussions; and organised data sharing and plan validation workshops with councillors, government officials and residents. I turn that field evidence into spatial databases and analysis, including land use modelling, flood and land surface temperature assessment, and multi-criteria suitability analysis.</p>
-<p>Alongside practice, I research climate resilience and nature-based solutions. I have two peer-reviewed journal articles, presented two papers at the Asia Pacific Watershed Congress 2023 in Manila with full funding from the Government of the Philippines, and lead the field support for the SHITAL urban heat case study in Bagerhat. I am an Associate Member of the Bangladesh Institute of Planners and a co-founder of Orbix Consultancy (Pvt.) Ltd.</p>
+<p class="sub">Planner, team coordinator and researcher, working from the field to the plan.</p>
+<p>I am an Urban Planner at Sheltech Consultants (Pvt.) Ltd., Dhaka, with more than three years of experience in preparing statutory master plans for the Local Government Engineering Department (LGED). My work brings together three strands: coordinating multidisciplinary planning teams, collecting evidence directly from communities, and using that evidence in research on climate resilience. This page sets out the projects, research and fieldwork through which I have developed as a planner.</p>
+<p>In professional practice, I hold a coordinating role within my firm's planning team. Since January 2025, I have coordinated the preparation of master plans for Kaliganj, Fakirhat and Dumki upazilas under LGED's Upazila Town (Non-municipal) Master Plan Preparation and Basic Infrastructure Development Project (UTMIDP). These upazilas are largely rural in character, so the plans must guide the growth of emerging upazila towns while protecting farmland, rivers and khals. In this role, I lead a group of young planners, maintain regular contact with the project's senior experts, the client and the technical support team, and ensure that surveys and analyses feed into the plan on schedule. Earlier, I worked on the master plans for Basail and Elenga pourashavas in Tangail, which are municipal plans, from the first field survey to the final plan.</p>
+<p>Fieldwork and research form the second part of my profile. I have supervised physical feature, socio-economic, traffic and UAV-based surveys, and facilitated participatory rapid appraisal (PRA) sessions, key informant interviews and stakeholder workshops with government officials, elected representatives and residents. Alongside this, I study climate resilience and nature-based solutions. I have published two peer-reviewed journal articles, one as first author, presented two papers at the Asia Pacific Watershed Congress 2023 in Manila with full funding from the Government of the Philippines, and currently lead field support for the SHITAL urban heat study in Bagerhat through Orbix Consultancy (Pvt.) Ltd., a firm I co-founded.</p>
+<p>Looking ahead, I am seeking a funded master's or PhD position in urban planning, geoinformatics, or climate and disaster resilience, where I can strengthen my research methods and bring field evidence from Bangladesh into academic work. I am also open to research collaborations and to planning and spatial analysis assignments that address climate risk in rapidly changing settlements.</p>
 <h4>Principal Interests</h4>
-<div class="chips"><span class="chip">Geospatial multi-criteria analysis (AHP, OWA-LSP)</span><span class="chip">Urban growth and land use change modelling</span><span class="chip">Urban remote sensing and urban heat</span><span class="chip">Flood risk and ecosystem-based adaptation</span><span class="chip">Participatory planning</span><span class="chip">Small and secondary towns</span><span class="chip">Nature-based solutions</span></div>
+<div class="chips"><span class="chip">Geospatial multi-criteria analysis (AHP, OWA-LSP)</span><span class="chip">Urban growth and land use change modelling</span><span class="chip">Urban remote sensing and urban heat</span><span class="chip">Flood risk and ecosystem-based adaptation</span><span class="chip">Participatory planning</span><span class="chip">Upazila and municipal master planning</span><span class="chip">Nature-based solutions</span></div>
 <h4>Organisations I Have Worked With</h4>
 <div class="orgs">
-<img src="assets/img/logos/lged.png" alt="Local Government Engineering Department" title="Local Government Engineering Department (LGED)">
-<img src="assets/img/logos/scpl.png" alt="Sheltech Consultants (Pvt.) Ltd." title="Sheltech Consultants (Pvt.) Ltd.">
-<img src="assets/img/logos/orbix.png" alt="Orbix Consultancy (Pvt.) Ltd." title="Orbix Consultancy (Pvt.) Ltd.">
-<img src="assets/img/logos/cegis.png" alt="CEGIS" title="CEGIS, joint venture partner">
-<img src="assets/img/logos/bip.png" alt="Bangladesh Institute of Planners" title="Bangladesh Institute of Planners">
-<img src="assets/img/logos/bdrcs.png" alt="Bangladesh Red Crescent Society" title="Bangladesh Red Crescent Society">
-<img src="assets/img/logos/giz.png" alt="GIZ" title="GIZ Bangladesh">
-<img src="assets/img/logos/brac.png" alt="BRAC" title="BRAC">
-<img src="assets/img/logos/add.png" alt="ADD International" title="ADD International">
-<img src="assets/img/logos/paribartan.png" alt="Paribartan-Khulna" title="Paribartan-Khulna">
-<img src="assets/img/logos/kcc.png" alt="Khulna City Corporation" title="Khulna City Corporation">
-<img src="assets/img/logos/erdb.png" alt="Ecosystems Research and Development Bureau" title="Ecosystems Research and Development Bureau, Philippines">
+<figure><img src="assets/img/logos/lged.png" alt=""><figcaption>Local Government Engineering Department (LGED)</figcaption></figure>
+<figure><img src="assets/img/logos/scpl.png" alt=""><figcaption>Sheltech Consultants (Pvt.) Ltd.</figcaption></figure>
+<figure><img src="assets/img/logos/orbix.png" alt=""><figcaption>Orbix Consultancy (Pvt.) Ltd.</figcaption></figure>
+<figure><img src="assets/img/logos/cegis.png" alt=""><figcaption>Center for Environmental and Geographic Information Services (CEGIS)</figcaption></figure>
+<figure><img src="assets/img/logos/bip.png" alt=""><figcaption>Bangladesh Institute of Planners (BIP)</figcaption></figure>
+<figure><img src="assets/img/logos/bdrcs.png" alt=""><figcaption>Bangladesh Red Crescent Society (BDRCS)</figcaption></figure>
+<figure><img src="assets/img/logos/giz.png" alt=""><figcaption>GIZ Bangladesh</figcaption></figure>
+<figure><img src="assets/img/logos/brac.png" alt=""><figcaption>BRAC</figcaption></figure>
+<figure><img src="assets/img/logos/add.png" alt=""><figcaption>ADD International Bangladesh</figcaption></figure>
+<figure><img src="assets/img/logos/paribartan.png" alt=""><figcaption>Paribartan-Khulna</figcaption></figure>
+<figure><img src="assets/img/logos/kcc.png" alt=""><figcaption>Khulna City Corporation (KCC)</figcaption></figure>
+<figure><img src="assets/img/logos/erdb.png" alt=""><figcaption>Ecosystems Research and Development Bureau, Philippines</figcaption></figure>
 </div>
 <div class="cols2" style="margin-top:10px">
 <div>
@@ -246,7 +291,7 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 <li><span class="d">Oct 2025</span><span>Co-founded Orbix Consultancy (Pvt.) Ltd. Scored IELTS Academic 7.5.</span></li>
 <li><span class="d">Sep 2025</span><span>Became an Associate Member of the Bangladesh Institute of Planners.</span></li>
 <li><span class="d">Aug 2025</span><span>Facilitated PRA sessions in Fakirhat Upazila, Bagerhat, for the UTMIDP master plan.</span></li>
-<li><span class="d">Jan 2025</span><span>Promoted to Urban Planner at Sheltech Consultants (Pvt.) Ltd.</span></li>
+<li><span class="d">Jan 2025</span><span>Promoted to Urban Planner at Sheltech Consultants (Pvt.) Ltd. and appointed coordinator of the UTMIDP master plans (Package UMPP-3).</span></li>
 <li><span class="d">Oct 2023</span><span>Presented two papers at the APAC Watershed Congress 2023, Metro Manila.</span></li>
 <li><span class="d">Jul 2023</span><span>First-author article published in <i>Sustainability</i> (MDPI).</span></li>
 <li><span class="d">May 2023</span><span>Joined Sheltech Consultants (Pvt.) Ltd. as Assistant Urban Planner.</span></li>
@@ -258,8 +303,8 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 
 <section id="education"><div class="card">
 <h2>Education</h2>
-<p class="sub">Degree, higher secondary education and language proficiency.</p>
 <div class="entry"><img class="logo" src="assets/img/logos/kuet.png" alt="KUET logo"><div>
+<div class="edlbl">Undergraduate</div>
 <h3>Khulna University of Engineering and Technology (KUET)</h3>
 <div class="meta"><b>Bachelor of Urban and Regional Planning (BURP), CGPA 3.45 / 4.00</b></div>
 <div class="meta">Khulna, Bangladesh, Jan 2018 – Apr 2023</div>
@@ -270,11 +315,13 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 </ul>
 </div></div>
 <div class="entry"><img class="logo" src="assets/img/logos/kgc.png" alt="Kushtia Government College logo"><div>
+<div class="edlbl">Higher Secondary</div>
 <h3>Kushtia Government College</h3>
 <div class="meta"><b>Higher Secondary Certificate (Science), GPA 5.00 / 5.00</b></div>
 <div class="meta">Kushtia, Bangladesh, 2017</div>
 </div></div>
 <div class="entry"><img class="logo" src="assets/img/logos/ielts.png" alt="IELTS logo"><div>
+<div class="edlbl">English Language Proficiency</div>
 <h3>IELTS Academic</h3>
 <div class="meta"><b>Overall band 7.5 (Listening 8.0, Reading 8.0, Writing 6.5, Speaking 7.0)</b></div>
 <div class="meta">October 2025</div>
@@ -287,8 +334,9 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 <div class="entry"><img class="logo" src="assets/img/logos/scpl-mark.png" alt="Sheltech Consultants logo"><div>
 <h3>Urban Planner</h3>
 <div class="meta"><b>Sheltech Consultants (Pvt.) Ltd.</b>, Dhaka, Jan 2025 – Present</div>
+<div class="meta"><b>Coordinator</b>, master plans for Kaliganj, Fakirhat and Dumki upazilas, UTMIDP (Package UMPP-3), since Jan 2025</div>
 <ul>
-<li>Lead a team of ten planners on the UTMIDP master plans for Kaliganj, Fakirhat and Dumki upazilas, and coordinate with LGED, the joint venture partner CEGIS and local stakeholders.</li>
+<li>Coordinate the planning team on behalf of the firm and lead a group of young planners; maintain regular contact with the senior experts, LGED, the joint venture partner CEGIS and local stakeholders.</li>
 <li>Supervise UAV-based physical feature surveys and socio-economic, transport, energy, environmental, ICT, agriculture, livestock and fisheries surveys; train surveyors before fieldwork.</li>
 <li>Designed the quality control workflow that kept survey database deliveries on schedule; maintain the physical feature and Mouza databases.</li>
 <li>Carry out population and land use projection, demand assessment, land use modelling, suitability analysis, land surface temperature assessment, watershed delineation, and network and service area analysis.</li>
@@ -299,7 +347,7 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 <h3>Assistant Urban Planner</h3>
 <div class="meta"><b>Sheltech Consultants (Pvt.) Ltd.</b>, Dhaka and Tangail, May 2023 – Jan 2025</div>
 <ul>
-<li>Worked on the Basail and Elenga pourashava master plans (May 2023 to Aug 2024), then joined the UTMIDP team as coordinator (Aug 2024).</li>
+<li>Worked on the master plans for Basail and Elenga pourashavas, Tangail, from the survey phase to the final plan.</li>
 <li>Supervised the physical feature survey, corrected and analysed field data, and built the project geospatial database.</li>
 <li>Organised PRA sessions, KIIs and FGDs, and the data sharing, data validation, draft plan sharing and plan validation workshops.</li>
 <li>Contributed to the structure plan, urban area plan and action plan; prepared thematic folder maps and 1:1980 scale plan maps; compiled the public hearing report.</li>
@@ -340,50 +388,178 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 
 <section id="projects"><div class="card">
 <h2>Professional Projects</h2>
-<p class="sub">Official planning projects I have worked on. Field surveys, PRA, KII and workshops are listed under the project they belonged to.</p>
+<p class="sub">Official planning projects I have worked on. Field surveys, PRA, KII and workshops are listed under the project they belonged to. Open "View project details" under each project for the full scope, my role, maps and photographs.</p>
 
 <article class="proj">
 <div class="gal">
+<button data-full="assets/img/full/ut-ws-kaliganj.jpg" data-cap="Transport safety workshop, Kaliganj Upazila, Satkhira, May 2025"><img src="assets/img/thumb/ut-ws-kaliganj.jpg" alt="Transport safety workshop, Kaliganj"></button>
 <button data-full="assets/img/full/fakirhat-pra-me.jpg" data-cap="Facilitating a PRA session in Fakirhat Upazila, Bagerhat, August 2025"><img src="assets/img/thumb/fakirhat-pra-me.jpg" alt="Facilitating a PRA session in Fakirhat"></button>
-<button data-full="assets/img/full/gov-kaliganj.jpg" data-cap="Meeting at the LGED office, Kaliganj, May 2025"><img src="assets/img/thumb/gov-kaliganj.jpg" alt="Meeting at the LGED office, Kaliganj"></button>
-<button data-full="assets/img/full/lged-2.jpg" data-cap="Review meeting at LGED with the Project Director and the BUET technical support team, 2024"><img src="assets/img/thumb/lged-2.jpg" alt="Review meeting at LGED"></button>
+<button data-full="assets/img/full/ut-lged-tst.jpg" data-cap="Review meeting at LGED with the Project Director and the BUET technical support team, February 2025"><img src="assets/img/thumb/ut-lged-tst.jpg" alt="Review meeting at LGED"></button>
 </div>
 <div>
 <div class="plogos"><img src="assets/img/logos/lged.png" alt="LGED logo"><img src="assets/img/logos/scpl.png" alt="Sheltech Consultants logo"><img src="assets/img/logos/cegis.png" alt="CEGIS logo"></div>
 <div class="lbl">LGED, Package UMPP-3, Aug 2024 – Present</div>
-<h3>Upazila Town Master Plans for Kaliganj, Fakirhat and Dumki (UTMIDP)</h3>
-<div class="meta">Upazila Town (Non-Municipal) Master Plan Preparation and Basic Infrastructure Development Project. Sheltech Consultants in joint venture with CEGIS. Role: coordinator, then Urban Planner and team lead.</div>
+<h3>Preparation of Master Plan for Kaliganj, Fakirhat and Dumki Upazila under "Upazila Town (Non-municipal) Master Plan Preparation and Basic Infrastructure Development Project (UTMIDP)"</h3>
+<div class="meta">Client: Local Government Engineering Department (LGED). Consultant: joint venture of Sheltech (Pvt.) Ltd., CEGIS and Sheltech Consultants (Pvt.) Ltd. Role: Coordinator (Urban Planner) since Jan 2025.</div>
 <ul>
-<li>Lead a team of ten planners across three coastal-belt upazilas.</li>
-<li>Supervise UAV-based physical feature surveys and the socio-economic, transport, energy, environmental, ICT, agriculture, livestock and fisheries surveys.</li>
-<li>Facilitate PRA sessions and KIIs, and map their results for planning.</li>
-<li>Land use modelling, suitability analysis, land surface temperature assessment, and network and service area analysis for the plans.</li>
+<li>Coordinate the planning team for three largely rural upazilas in Satkhira, Bagerhat and Patuakhali districts, covering about 581 km² and over half a million people.</li>
+<li>Lead a group of young planners and keep regular contact with the senior experts, LGED, the Project Director and the BUET technical support team.</li>
+<li>Supervise the field surveys, PRA sessions and KIIs, and turn their results into the planning database and analysis.</li>
 </ul>
-<div class="tags"><span class="tag">Team lead</span><span class="tag">UAV survey</span><span class="tag">PRA and KII</span><span class="tag">Land use modelling</span><span class="tag">MCDA</span></div>
+<div class="tags"><span class="tag">Team coordination</span><span class="tag">UAV survey</span><span class="tag">PRA and KII</span><span class="tag">Land use modelling</span><span class="tag">MCDA</span></div>
 </div>
+<details class="pd">
+<summary>View project details</summary>
+<div class="in">
+<dl class="facts">
+<dt>Official name</dt><dd>Preparation of Master Plan for Kaliganj, Fakirhat and Dumki Upazila under "Upazila Town (Non-municipal) Master Plan Preparation and Basic Infrastructure Development Project (UTMIDP)"</dd>
+<dt>Package</dt><dd>UMPP-3</dd>
+<dt>Client</dt><dd>Local Government Engineering Department (LGED), Government of Bangladesh</dd>
+<dt>Consultant</dt><dd>Joint venture of Sheltech (Pvt.) Ltd., Center for Environmental and Geographic Information Services (CEGIS) and Sheltech Consultants (Pvt.) Ltd.</dd>
+<dt>Planning areas</dt><dd>Kaliganj Upazila (Satkhira District), Fakirhat Upazila (Bagerhat District) and Dumki Upazila (Patuakhali District)</dd>
+<dt>Project phases</dt><dd>Inception, Survey and Data Collection, Draft Master Plan, Final Master Plan. Draft Survey Report 2 was submitted in October 2026.</dd>
+<dt>My involvement</dt><dd>Aug 2024 – Present. Survey team member as Assistant Urban Planner until Jan 2025; Coordinator as Urban Planner since Jan 2025.</dd>
+</dl>
+
+<h4>About the project</h4>
+<p>UTMIDP prepares long-term master plans for upazilas that have no pourashava. Unlike a municipal plan, an upazila plan covers a mostly rural area: it must direct the growth of the upazila headquarters and market centres while protecting agricultural land, rivers, khals and beels. Each plan provides guidance for land use, infrastructure and service provision, environmental protection and economic development, in support of the Sustainable Development Goals.</p>
+
+<h4>The three upazilas</h4>
+<div class="tscroll"><table class="stats">
+<thead><tr><th>Upazila</th><th>District</th><th>Area (km²)</th><th>Unions</th><th>Population (2022)</th><th>Structures surveyed</th></tr></thead>
+<tbody>
+<tr><td>Kaliganj</td><td>Satkhira</td><td class="n">330.15</td><td class="n">12</td><td class="n">305,495</td><td class="n">219,490</td></tr>
+<tr><td>Fakirhat</td><td>Bagerhat</td><td class="n">160.55</td><td class="n">8</td><td class="n">159,019</td><td class="n">104,808</td></tr>
+<tr><td>Dumki</td><td>Patuakhali</td><td class="n">90.60</td><td class="n">5</td><td class="n">81,839</td><td class="n">41,504</td></tr>
+</tbody></table></div>
+<p class="note">Source: Draft Survey Report 2, Volume I, for each upazila (October 2026). Population from the 2022 Population and Housing Census.</p>
+
+<h4>My role and responsibilities</h4>
+<ul>
+<li>Coordinate the planning team on behalf of Sheltech Consultants and lead a group of young planners in survey, database and analysis work.</li>
+<li>Maintain regular contact with the project's senior experts, LGED, the Project Director, the BUET technical support team, the joint venture partner and local officials.</li>
+<li>Coordinate and supervise the physical feature, socio-economic, transport, energy, environmental, ICT, agriculture, livestock and fisheries surveys in the field.</li>
+<li>Quality checking, field verification and updating of the physical feature database.</li>
+<li>Facilitate PRA sessions and KIIs, and translate their findings into maps for planning.</li>
+<li>Spatial analysis for the plans: population and land use projection, demand assessment, land use change modelling, suitability analysis and multi-criteria decision analysis.</li>
+<li>Prepare progress reports and present progress at LGED review meetings.</li>
+</ul>
+
+<h4>Surveys carried out</h4>
+<ul>
+<li>Topographic survey by UAV photogrammetry, controlled by RTK-GPS ground control points and benchmark pillars, producing orthophotos and a 5 m digital terrain model.</li>
+<li>Physical feature survey of every structure, road, drain and community facility, and an existing land use survey in 17 land use categories.</li>
+<li>Hydrographic, geotechnical and seismological surveys.</li>
+<li>Socio-economic, economic activity, and traffic and transportation surveys.</li>
+<li>Participatory rapid appraisal (PRA) sessions in each union and key informant interviews with upazila officials, engineers, teachers and community representatives.</li>
+</ul>
+
+<h4>Deliverable: Draft Survey Report 2 (October 2026)</h4>
+<p>Four volumes for each upazila, twelve volumes and close to 7,000 pages in total: Volume I, engineering and land use, geotechnical and seismological, and hydrographic surveys; Volume II, socio-economic, economic activity, and traffic and transportation surveys; Volume III, working papers; Volume IV, PRA sessions and KII.</p>
+<div class="pics maps c4">
+<button data-full="assets/img/full/ut-cover-kaliganj-v1.jpg" data-cap="Cover of Draft Survey Report 2, Volume I, Kaliganj Upazila Master Plan"><img loading="lazy" src="assets/img/thumb/ut-cover-kaliganj-v1.jpg" alt="Report cover, Kaliganj"></button>
+<button data-full="assets/img/full/ut-cover-fakirhat-v1.jpg" data-cap="Cover of Draft Survey Report 2, Volume I, Fakirhat Upazila Master Plan"><img loading="lazy" src="assets/img/thumb/ut-cover-fakirhat-v1.jpg" alt="Report cover, Fakirhat"></button>
+<button data-full="assets/img/full/ut-cover-dumki-v1.jpg" data-cap="Cover of Draft Survey Report 2, Volume I, Dumki Upazila Master Plan"><img loading="lazy" src="assets/img/thumb/ut-cover-dumki-v1.jpg" alt="Report cover, Dumki"></button>
+<button data-full="assets/img/full/ut-cover-fakirhat-v4.jpg" data-cap="Cover of Draft Survey Report 2, Volume IV, PRA Sessions and KII, Fakirhat Upazila"><img loading="lazy" src="assets/img/thumb/ut-cover-fakirhat-v4.jpg" alt="Report cover, Volume IV"></button>
+</div>
+
+<h4>Selected maps from the survey reports</h4>
+<div class="pics maps c3">
+<button data-full="assets/img/full/ut-fakirhat-landuse.jpg" data-cap="Existing generalised land use map of Fakirhat Upazila. Source: Land Use Survey, 2024"><img loading="lazy" src="assets/img/thumb/ut-fakirhat-landuse.jpg" alt="Land use map, Fakirhat"></button>
+<button data-full="assets/img/full/ut-dumki-landuse.jpg" data-cap="Existing generalised land use map of Dumki Upazila. Source: Land Use Survey, 2024"><img loading="lazy" src="assets/img/thumb/ut-dumki-landuse.jpg" alt="Land use map, Dumki"></button>
+<button data-full="assets/img/full/ut-fakirhat-dem.jpg" data-cap="Digital elevation model of Fakirhat Upazila from the UAV topographic survey"><img loading="lazy" src="assets/img/thumb/ut-fakirhat-dem.jpg" alt="DEM map, Fakirhat"></button>
+<button data-full="assets/img/full/ut-fakirhat-settlement.jpg" data-cap="Settlement pattern of Fakirhat Upazila from the physical feature survey"><img loading="lazy" src="assets/img/thumb/ut-fakirhat-settlement.jpg" alt="Settlement pattern, Fakirhat"></button>
+<button data-full="assets/img/full/ut-fakirhat-density.jpg" data-cap="Structure density map of Fakirhat Upazila"><img loading="lazy" src="assets/img/thumb/ut-fakirhat-density.jpg" alt="Structure density, Fakirhat"></button>
+<button data-full="assets/img/full/ut-fakirhat-flood.jpg" data-cap="Flood duration map of Fakirhat Upazila from the hydrographic study"><img loading="lazy" src="assets/img/thumb/ut-fakirhat-flood.jpg" alt="Flood duration map, Fakirhat"></button>
+</div>
+<div class="pics wide c2" style="margin-top:10px">
+<button data-full="assets/img/full/ut-fakirhat-2046.jpg" data-cap="Conditional 2046 land cover allocation in Fakirhat Upazila, from land cover trend analysis of 2006, 2016 and 2026"><img loading="lazy" src="assets/img/thumb/ut-fakirhat-2046.jpg" alt="Projected land cover 2046" style="object-fit:contain"></button>
+<button data-full="assets/img/full/ut-fakirhat-uav.jpg" data-cap="Outputs of the UAV survey: orthophoto, digital surface model and digital elevation model"><img loading="lazy" src="assets/img/thumb/ut-fakirhat-uav.jpg" alt="UAV survey outputs" style="object-fit:contain"></button>
+</div>
+<p class="note">Maps prepared by the joint venture team for LGED, reproduced from Draft Survey Report 2.</p>
+
+<h4>Engagement and field photographs</h4>
+<div class="pics">
+<button data-full="assets/img/full/ut-ws-kaliganj.jpg" data-cap="Transport safety workshop, Kaliganj Upazila, May 2025"><img loading="lazy" src="assets/img/thumb/ut-ws-kaliganj.jpg" alt="Transport safety workshop, Kaliganj"></button>
+<button data-full="assets/img/full/ut-ws-fakirhat.jpg" data-cap="Transport safety workshop, Fakirhat Upazila, May 2025"><img loading="lazy" src="assets/img/thumb/ut-ws-fakirhat.jpg" alt="Transport safety workshop, Fakirhat"></button>
+<button data-full="assets/img/full/ut-ws-dumki.jpg" data-cap="Participants of the transport safety workshop at the Upazila Parishad, Dumki, April 2025"><img loading="lazy" src="assets/img/thumb/ut-ws-dumki.jpg" alt="Transport safety workshop, Dumki"></button>
+<button data-full="assets/img/full/ut-ws-kaliganj-2.jpg" data-cap="Transport safety workshop with upazila officials and stakeholders, Kaliganj, May 2025"><img loading="lazy" src="assets/img/thumb/ut-ws-kaliganj-2.jpg" alt="Workshop hall, Kaliganj"></button>
+<button data-full="assets/img/full/fakirhat-pra-me.jpg" data-cap="Facilitating a PRA session, Fakirhat, August 2025"><img loading="lazy" src="assets/img/thumb/fakirhat-pra-me.jpg" alt="PRA session, Fakirhat"></button>
+<button data-full="assets/img/full/ut-pra-women.jpg" data-cap="PRA session with women participants, Fakirhat, August 2025"><img loading="lazy" src="assets/img/thumb/ut-pra-women.jpg" alt="PRA session with women, Fakirhat"></button>
+<button data-full="assets/img/full/ut-pra-mapping.jpg" data-cap="Participatory mapping during a PRA session, Fakirhat, August 2025"><img loading="lazy" src="assets/img/thumb/ut-pra-mapping.jpg" alt="Participatory mapping, Fakirhat"></button>
+<button data-full="assets/img/full/ut-kii-uno.jpg" data-cap="Key informant interview with the Upazila Nirbahi Officer, Fakirhat"><img loading="lazy" src="assets/img/thumb/ut-kii-uno.jpg" alt="KII with the UNO, Fakirhat"></button>
+<button data-full="assets/img/full/ut-kii-upazila-eng.jpg" data-cap="Key informant interview with the Upazila Engineer, LGED, Fakirhat"><img loading="lazy" src="assets/img/thumb/ut-kii-upazila-eng.jpg" alt="KII with the Upazila Engineer, Fakirhat"></button>
+<button data-full="assets/img/full/ut-kii-lged-xen.jpg" data-cap="Key informant interview with the Executive Engineer, LGED, Bagerhat"><img loading="lazy" src="assets/img/thumb/ut-kii-lged-xen.jpg" alt="KII with the Executive Engineer, Bagerhat"></button>
+<button data-full="assets/img/full/gov-kaliganj.jpg" data-cap="Meeting with the Upazila Engineer, Kaliganj, May 2025"><img loading="lazy" src="assets/img/thumb/gov-kaliganj.jpg" alt="Meeting with the Upazila Engineer, Kaliganj"></button>
+<button data-full="assets/img/full/ut-lged-pd.jpg" data-cap="Meeting at LGED in the presence of the Project Director and the BUET technical support team, August 2024"><img loading="lazy" src="assets/img/thumb/ut-lged-pd.jpg" alt="Meeting at LGED"></button>
+<button data-full="assets/img/full/ut-lged-tst.jpg" data-cap="Review meeting at LGED, February 2025"><img loading="lazy" src="assets/img/thumb/ut-lged-tst.jpg" alt="Review meeting at LGED"></button>
+<button data-full="assets/img/full/ut-3d-meeting.jpg" data-cap="In-house meeting on the 3D database, Sheltech Consultants, April 2025"><img loading="lazy" src="assets/img/thumb/ut-3d-meeting.jpg" alt="In-house meeting on the 3D database"></button>
+</div>
+</div>
+</details>
 </article>
 
 <article class="proj">
 <div class="gal">
-<button data-full="assets/img/full/gov-sarak.jpg" data-cap="Data collection visit to Sarak Bhaban, Tangail, July 2023"><img src="assets/img/thumb/gov-sarak.jpg" alt="At Sarak Bhaban, Tangail"></button>
-<button data-full="assets/img/full/traffic-1.jpg" data-cap="Traffic count survey, May 2023"><img src="assets/img/thumb/traffic-1.jpg" alt="Traffic count survey"></button>
-<button data-full="assets/img/full/eco-2.jpg" data-cap="Validating the ecological survey, May 2023"><img src="assets/img/thumb/eco-2.jpg" alt="Validating the ecological survey"></button>
-<button data-full="assets/img/full/water-1.jpg" data-cap="Water resource management survey, August 2023"><img src="assets/img/thumb/water-1.jpg" alt="Water resource management survey"></button>
 <button data-full="assets/img/full/basail-pra-me.jpg" data-cap="PRA session in Basail Pourashava, May 2023"><img src="assets/img/thumb/basail-pra-me.jpg" alt="PRA session in Basail"></button>
+<button data-full="assets/img/full/traffic-1.jpg" data-cap="Traffic count survey, May 2023"><img src="assets/img/thumb/traffic-1.jpg" alt="Traffic count survey"></button>
+<button data-full="assets/img/full/council-1.jpg" data-cap="A ward councillor marking flood-prone areas on the draft map, Elenga, June 2023"><img src="assets/img/thumb/council-1.jpg" alt="Councillor marking flood areas"></button>
 </div>
 <div>
 <div class="plogos"><img src="assets/img/logos/lged.png" alt="LGED logo"><img src="assets/img/logos/scpl.png" alt="Sheltech Consultants logo"></div>
 <div class="lbl">LGED, Tangail District, May 2023 – Aug 2024</div>
-<h3>Master Plans for Basail and Elenga Pourashavas</h3>
-<div class="meta">Infrastructure Improvement Project of 10 Pourashavas under Tangail District (IIPT10P). Role: Assistant Urban Planner, from the survey phase to the final plan.</div>
+<h3>Preparation of Master Plan for Basail and Elenga Pourashava under "Infrastructure Improvement Project of 10 (Ten) Pourashavas under Tangail District"</h3>
+<div class="meta">Client: Local Government Engineering Department (LGED). Consultant: Sheltech Consultants (Pvt.) Ltd. Role: Assistant Urban Planner, from the survey phase to the final plan.</div>
 <ul>
-<li>Supervised the physical feature survey and ran the traffic count, ecological, water resource management and socio-economic surveys, including training the socio-economic survey team.</li>
-<li>Conducted PRA sessions, KIIs and FGDs in both towns and consulted ward councillors on the draft maps.</li>
-<li>Organised the data sharing, data validation, draft plan sharing and plan validation workshops, and compiled the public hearing report.</li>
-<li>Prepared the structure plan, urban area plan and action plan maps, and supported the road and drainage master plans.</li>
+<li>Municipal master plans for two pourashavas in Tangail District, Basail and Elenga.</li>
+<li>Supervised the physical feature survey and ran the traffic count, ecological, water resource management and socio-economic surveys.</li>
+<li>Conducted PRA sessions, KIIs and FGDs, consulted ward councillors and organised the data sharing and plan validation workshops.</li>
 </ul>
 <div class="tags"><span class="tag">Physical feature survey</span><span class="tag">Traffic count</span><span class="tag">PRA, KII and FGD</span><span class="tag">Workshops</span><span class="tag">Land use plan</span></div>
 </div>
+<details class="pd">
+<summary>View project details</summary>
+<div class="in">
+<dl class="facts">
+<dt>Official name</dt><dd>Preparation of Master Plan for Basail and Elenga Pourashava under "Infrastructure Improvement Project of 10 (Ten) Pourashavas under Tangail District"</dd>
+<dt>Client</dt><dd>Local Government Engineering Department (LGED), Government of Bangladesh</dd>
+<dt>Consultant</dt><dd>Sheltech Consultants (Pvt.) Ltd.</dd>
+<dt>Planning areas</dt><dd>Basail Pourashava and Elenga Pourashava, Tangail District</dd>
+<dt>My involvement</dt><dd>May 2023 – Aug 2024, Assistant Urban Planner, from the first field survey to the final plan</dd>
+</dl>
+
+<h4>About the project</h4>
+<p>The project prepared master plans for two growing pourashavas (municipalities) in Tangail District as part of LGED's infrastructure improvement programme for ten pourashavas of the district. The plans set out a structure plan for the long term, an urban area plan for land use and infrastructure, and a ward-level action plan, together with road and drainage proposals.</p>
+
+<h4>My role and responsibilities</h4>
+<ul>
+<li>Supervised the physical feature survey, corrected and analysed the field data, and built the project's geospatial database.</li>
+<li>Ran the traffic count, ecological, water resource management and socio-economic surveys, including training the socio-economic survey team.</li>
+<li>Conducted PRA sessions, KIIs and FGDs in both towns and consulted ward councillors on the draft maps.</li>
+<li>Organised the data sharing, data validation, draft plan sharing and plan validation workshops, and compiled the public hearing report.</li>
+<li>Contributed to the structure plan, urban area plan and action plan; prepared thematic folder maps and 1:1980 scale plan maps; supported the road and drainage master plans.</li>
+</ul>
+
+<h4>Studies that grew out of the project</h4>
+<ul>
+<li>Participatory flood mapping: residents' hand-drawn flood maps combined with multi-season satellite imagery corrected the flood-flow status of almost 3 km² across five wards, and the draft plans moved 2.2 km² from residential use to flood-flow and retention zones.</li>
+<li>Land surface temperature assessment: multi-year Landsat thermal data showed warming in both towns; the results were presented at the LGED plan review meeting and heat mitigation measures were added to the plans.</li>
+</ul>
+
+<h4>Field photographs</h4>
+<div class="pics">
+<button data-full="assets/img/full/phys-1.jpg" data-cap="Physical feature survey supervision, Basail"><img loading="lazy" src="assets/img/thumb/phys-1.jpg" alt="Physical feature survey, Basail"></button>
+<button data-full="assets/img/full/socio-1.jpg" data-cap="Socio-economic survey training"><img loading="lazy" src="assets/img/thumb/socio-1.jpg" alt="Socio-economic survey training"></button>
+<button data-full="assets/img/full/eco-2.jpg" data-cap="Validating the ecological survey, May 2023"><img loading="lazy" src="assets/img/thumb/eco-2.jpg" alt="Ecological survey"></button>
+<button data-full="assets/img/full/water-1.jpg" data-cap="Water resource management survey, August 2023"><img loading="lazy" src="assets/img/thumb/water-1.jpg" alt="Water resource management survey"></button>
+<button data-full="assets/img/full/gov-sarak.jpg" data-cap="Data collection visit to Sarak Bhaban, Tangail, July 2023"><img loading="lazy" src="assets/img/thumb/gov-sarak.jpg" alt="Data collection visit"></button>
+<button data-full="assets/img/full/pra-elenga-1.jpg" data-cap="PRA session with women residents, Elenga"><img loading="lazy" src="assets/img/thumb/pra-elenga-1.jpg" alt="PRA session, Elenga"></button>
+<button data-full="assets/img/full/pra-basail-3.jpg" data-cap="Mapping exercise at a PRA table, Basail"><img loading="lazy" src="assets/img/thumb/pra-basail-3.jpg" alt="PRA mapping, Basail"></button>
+<button data-full="assets/img/full/council-2.jpg" data-cap="Reviewing the ward map with councillors"><img loading="lazy" src="assets/img/thumb/council-2.jpg" alt="Ward map review"></button>
+<button data-full="assets/img/full/gov-elenga.jpg" data-cap="Meeting with the Pourashava Executive Officer, Elenga"><img loading="lazy" src="assets/img/thumb/gov-elenga.jpg" alt="Meeting, Elenga"></button>
+</div>
+</div>
+</details>
 </article>
 
 <article class="proj">
@@ -404,6 +580,26 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 </ul>
 <div class="tags"><span class="tag">Public hearing</span><span class="tag">Ground validation</span><span class="tag">Reporting</span></div>
 </div>
+<details class="pd">
+<summary>View project details</summary>
+<div class="in">
+<dl class="facts">
+<dt>Programme</dt><dd>Climate Resilient Inclusive Smart Cities (CRISC), GIZ Bangladesh</dd>
+<dt>Engaged through</dt><dd>Geo Smart Planning, Khulna</dd>
+<dt>Location</dt><dd>Ward 3, Satkhira Pourashava</dd>
+<dt>Duration</dt><dd>Mar – May 2023</dd>
+<dt>My role</dt><dd>Urban Planning Facilitator (Public Hearing)</dd>
+</dl>
+<h4>What the work involved</h4>
+<p>Before the municipal plan was finalised, residents of each ward were invited to check the draft maps of their own neighbourhood. I sat with residents one to one, explained the maps, and recorded their corrections and suggestions. Physical features were validated on the ground through public opinion and observation, and the day's findings were summarised in analytical reports for officials, councillors and the Mayor of Satkhira Pourashava.</p>
+<h4>Field photographs</h4>
+<div class="pics">
+<button data-full="assets/img/full/giz-6.jpg" data-cap="Public hearing desk in the ward"><img loading="lazy" src="assets/img/thumb/giz-6.jpg" alt="Public hearing desk"></button>
+<button data-full="assets/img/full/giz-2.jpg" data-cap="Public hearing notice in the ward"><img loading="lazy" src="assets/img/thumb/giz-2.jpg" alt="Public hearing notice"></button>
+<button data-full="assets/img/full/giz-1.jpg" data-cap="Climate Change Adaptation Learning Centre, Satkhira"><img loading="lazy" src="assets/img/thumb/giz-1.jpg" alt="Learning centre, Satkhira"></button>
+</div>
+</div>
+</details>
 </article>
 
 <article class="proj">
@@ -423,6 +619,24 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 </ul>
 <div class="tags"><span class="tag">Household survey</span><span class="tag">Data analysis</span><span class="tag">Presentation</span></div>
 </div>
+<details class="pd">
+<summary>View project details</summary>
+<div class="in">
+<dl class="facts">
+<dt>Study</dt><dd>Assessment of Livelihood and Non-Traditional Livelihoods (NTLs) Choices in Low Income Settlements of Khulna City</dd>
+<dt>Programme</dt><dd>BRAC Urban Development Programme</dd>
+<dt>Supervisor</dt><dd>Professor Dr. Tusar Kanti Roy</dd>
+<dt>Location</dt><dd>Low-income settlements of Khulna City Corporation</dd>
+<dt>Year</dt><dd>2022</dd>
+</dl>
+<h4>What the work involved</h4>
+<p>The study assessed the livelihoods of households in Khulna's low-income settlements and their choices of non-traditional livelihoods. I carried out household surveys in the settlements, cleaned and analysed the data, and presented the findings at Khulna City Corporation to the BRAC and KCC teams.</p>
+<h4>Photographs</h4>
+<div class="pics">
+<button data-full="assets/img/full/brac-3.jpg" data-cap="Discussion with stakeholders, Khulna City Corporation, 2022"><img loading="lazy" src="assets/img/thumb/brac-3.jpg" alt="Discussion with stakeholders"></button>
+</div>
+</div>
+</details>
 </article>
 </div></section>
 
@@ -481,7 +695,7 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 <div class="tags"><span class="tag">Random Forest</span><span class="tag">Flood susceptibility</span><span class="tag">EbA</span></div>
 </div></article>
 
-<article class="rcard"><div class="nophoto">AHP and geospatial overlay, Bangladesh</div><div class="body">
+<article class="rcard"><button data-full="assets/img/full/pub-eco-map.jpg" data-cap="Prospective ecotourism territories in Bangladesh, from the article in Sustainability, 2023"><img class="contain" src="assets/img/thumb/pub-eco-map.jpg" alt="Ecotourism suitability map of Bangladesh"></button><div class="body">
 <div class="lbl">Bangladesh, 2023</div>
 <h3>Mapping Ecotourism Potential in Bangladesh</h3>
 <p>GIS and remote sensing layers weighted with the Analytical Hierarchy Process to map ecotourism potential across the country. About 44% of the land shows high potential. Published in <i>Sustainability</i> as first author.</p>
@@ -500,14 +714,16 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 
 <section id="publications"><div class="card">
 <h2>Publications</h2>
-<p class="sub">Journal articles, manuscripts, conference papers and posters.</p>
+<p class="sub">Journal articles, manuscripts, conference papers and posters. Select a first page or figure to enlarge it.</p>
 <div class="counts"><span class="count"><b>2</b>Journal Articles</span><span class="count"><b>1</b>Manuscript</span><span class="count"><b>2</b>Conference Papers</span><span class="count"><b>1</b>Poster</span></div>
 <h4>Peer-reviewed Journal Articles</h4>
 <ol class="pubs">
-<li><b>Abtahee, M.</b>, Islam, A. A., Haque, M. N., Zonaed, H., Ritu, S. M., Islam, S. M. I., and Zaman, A. (2023). Mapping ecotourism potential in Bangladesh: The integration of an analytical hierarchy algorithm and geospatial data. <i>Sustainability, 15</i>(15), 11522. <a href="https://doi.org/10.3390/su151511522" target="_blank" rel="noopener">https://doi.org/10.3390/su151511522</a>
-<details><summary>Summary</summary><p>Combines GIS and remote sensing layers with AHP weighting and weighted overlay to map ecotourism potential across Bangladesh. About 44% of the country shows high potential, with Cox's Bazar, Chattogram and Rangamati the most favourable; the study also sets out the ecological costs of ecotourism and measures to limit them.</p></details></li>
-<li>Haque, M. N., <b>Abtahee, M.</b>, Islam, A. A., and Sadiq, M. A. (2023). Students' perception of environmental sustainability (ES) exercises at higher education institutions (HEIs) in Bangladesh. <i>Frontiers in Engineering and Built Environment, 3</i>(3), 167–179. <a href="https://doi.org/10.1108/FEBE-07-2022-0030" target="_blank" rel="noopener">https://doi.org/10.1108/FEBE-07-2022-0030</a>
-<details><summary>Summary</summary><p>A survey of 200 students at three universities, analysed with chi-square, Fisher's exact test, ANOVA and Spearman's correlation. Students are aware of campus sustainability, but only 21% are concerned about it, and 73% favour knowledge-sharing seminars as the way to improve it.</p></details></li>
+<li><div class="pubrow"><button class="cover" data-full="assets/img/full/pub-eco-cover.jpg" data-cap="First page of the article in Sustainability"><img loading="lazy" src="assets/img/thumb/pub-eco-cover.jpg" alt="First page of the article in Sustainability"></button><div><b>Abtahee, M.</b>, Islam, A. A., Haque, M. N., Zonaed, H., Ritu, S. M., Islam, S. M. I., and Zaman, A. (2023). Mapping ecotourism potential in Bangladesh: The integration of an analytical hierarchy algorithm and geospatial data. <i>Sustainability, 15</i>(15), 11522. <a href="https://doi.org/10.3390/su151511522" target="_blank" rel="noopener">https://doi.org/10.3390/su151511522</a>
+<div class="figs"><button data-full="assets/img/full/pub-eco-studyarea.jpg" data-cap="Figure 1. Study area: Bangladesh, with elevation"><img loading="lazy" src="assets/img/thumb/pub-eco-studyarea.jpg" alt="Figure 1. Study area: Bangladesh, with elevation"></button><button data-full="assets/img/full/pub-eco-framework.jpg" data-cap="Figure 2. Methodological framework"><img loading="lazy" src="assets/img/thumb/pub-eco-framework.jpg" alt="Figure 2. Methodological framework"></button><button data-full="assets/img/full/pub-eco-map.jpg" data-cap="Figure 8. Prospective ecotourism territories in Bangladesh"><img loading="lazy" src="assets/img/thumb/pub-eco-map.jpg" alt="Figure 8. Prospective ecotourism territories in Bangladesh"></button></div>
+<details><summary>Summary</summary><p>Combines GIS and remote sensing layers with AHP weighting and weighted overlay to map ecotourism potential across Bangladesh. About 44% of the country shows high potential, with Cox's Bazar, Chattogram and Rangamati the most favourable; the study also sets out the ecological costs of ecotourism and measures to limit them.</p></details></div></div></li>
+<li><div class="pubrow"><button class="cover" data-full="assets/img/full/pub-es-cover.jpg" data-cap="First page of the article in Frontiers in Engineering and Built Environment"><img loading="lazy" src="assets/img/thumb/pub-es-cover.jpg" alt="First page of the article in Frontiers in Engineering and Built Environment"></button><div>Haque, M. N., <b>Abtahee, M.</b>, Islam, A. A., and Sadiq, M. A. (2023). Students' perception of environmental sustainability (ES) exercises at higher education institutions (HEIs) in Bangladesh. <i>Frontiers in Engineering and Built Environment, 3</i>(3), 167–179. <a href="https://doi.org/10.1108/FEBE-07-2022-0030" target="_blank" rel="noopener">https://doi.org/10.1108/FEBE-07-2022-0030</a>
+<div class="figs"><button data-full="assets/img/full/pub-es-map.jpg" data-cap="Figure 1. Study area: three universities in Khulna"><img loading="lazy" src="assets/img/thumb/pub-es-map.jpg" alt="Figure 1. Study area: three universities in Khulna"></button><button data-full="assets/img/full/pub-es-charts.jpg" data-cap="Figure 2. Students' sustainability practices and attitudes on campus"><img loading="lazy" src="assets/img/thumb/pub-es-charts.jpg" alt="Figure 2. Students' sustainability practices and attitudes on campus"></button><button data-full="assets/img/full/pub-es-framework.jpg" data-cap="Figure S1. Conceptual framework of the study"><img loading="lazy" src="assets/img/thumb/pub-es-framework.jpg" alt="Figure S1. Conceptual framework of the study"></button></div>
+<details><summary>Summary</summary><p>A survey of 200 students at three universities, analysed with chi-square, Fisher's exact test, ANOVA and Spearman's correlation. Students are aware of campus sustainability, but only 21% are concerned about it, and 73% favour knowledge-sharing seminars as the way to improve it.</p></details></div></div></li>
 </ol>
 <h4>Manuscript</h4>
 <ol class="pubs" start="3">
@@ -515,14 +731,16 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 </ol>
 <h4>Conference Papers</h4>
 <ol class="pubs" start="4">
-<li>Haque, M. N., <b>Abtahee, M.</b>, and Islam, A. A. (2023). How flash floods affect the urban area in Bangladesh? A comprehensive study based on ecosystem-based adaptation (EbA) and remote sensing technologies. In <i>Congress on Sustainable and Climate Resilient Watershed Management through Ecosystem-based Approaches in the Asia-Pacific Region</i> (pp. 81–88). Ecosystems Research and Development Bureau, Metro Manila, Philippines. <span class="st">Presented by me</span>
-<details><summary>Summary</summary><p>Remote sensing shows that 43% of Khulna's urban area is highly vulnerable to flash floods. Up to 81% of surveyed residents were unfamiliar with ecosystem-based adaptation, yet 83% were willing to adopt it.</p></details></li>
-<li>Haque, M. N., <b>Abtahee, M.</b>, Islam, A. A., and Sharifi, A. (2023). Enhancing resilience: The role of ecosystem-based adaptation (EbA) strategies for climatic disasters in Tangail, a flood-prone zone in the Brahmaputra Basin of Bangladesh. In <i>Congress on Sustainable and Climate Resilient Watershed Management through Ecosystem-based Approaches in the Asia-Pacific Region</i> (pp. 101–104). Ecosystems Research and Development Bureau, Metro Manila, Philippines. <span class="st">Presented by me</span>
-<details><summary>Summary</summary><p>Questionnaire surveys, KIIs and PRA in Tangail show how canal filling and land use change disrupt natural water flow and worsen flooding. Only 27% of respondents knew of EbA measures; the paper recommends reforestation, wetland restoration and community-led resource management.</p></details></li>
+<li><div class="pubrow"><button class="cover" data-full="assets/img/full/pub-flood-cover.jpg" data-cap="First page of the conference paper in the Congress proceedings"><img loading="lazy" src="assets/img/thumb/pub-flood-cover.jpg" alt="First page of the conference paper in the Congress proceedings"></button><div>Haque, M. N., <b>Abtahee, M.</b>, and Islam, A. A. (2023). How flash floods affect the urban area in Bangladesh? A comprehensive study based on ecosystem-based adaptation (EbA) and remote sensing technologies. In <i>Congress on Sustainable and Climate Resilient Watershed Management through Ecosystem-based Approaches in the Asia-Pacific Region</i> (pp. 81–88). Ecosystems Research and Development Bureau, Metro Manila, Philippines. <span class="st">Presented by me</span>
+<div class="figs"><button data-full="assets/img/full/pub-flood-method.jpg" data-cap="Methodology of the flash flood study"><img loading="lazy" src="assets/img/thumb/pub-flood-method.jpg" alt="Methodology of the flash flood study"></button><button data-full="assets/img/full/pub-flood-map.jpg" data-cap="Figure 1. Flash flood susceptibility map, Khulna City Corporation"><img loading="lazy" src="assets/img/thumb/pub-flood-map.jpg" alt="Figure 1. Flash flood susceptibility map, Khulna City Corporation"></button></div>
+<details><summary>Summary</summary><p>Remote sensing shows that 43% of Khulna's urban area is highly vulnerable to flash floods. Up to 81% of surveyed residents were unfamiliar with ecosystem-based adaptation, yet 83% were willing to adopt it.</p></details></div></div></li>
+<li><div class="pubrow"><button class="cover" data-full="assets/img/full/pub-tangail-cover.jpg" data-cap="First page of the conference paper in the Congress proceedings"><img loading="lazy" src="assets/img/thumb/pub-tangail-cover.jpg" alt="First page of the conference paper in the Congress proceedings"></button><div>Haque, M. N., <b>Abtahee, M.</b>, Islam, A. A., and Sharifi, A. (2023). Enhancing resilience: The role of ecosystem-based adaptation (EbA) strategies for climatic disasters in Tangail, a flood-prone zone in the Brahmaputra Basin of Bangladesh. In <i>Congress on Sustainable and Climate Resilient Watershed Management through Ecosystem-based Approaches in the Asia-Pacific Region</i> (pp. 101–104). Ecosystems Research and Development Bureau, Metro Manila, Philippines. <span class="st">Presented by me</span>
+<div class="figs"><button data-full="assets/img/full/pub-tangail-method.jpg" data-cap="Methodology of the Tangail study"><img loading="lazy" src="assets/img/thumb/pub-tangail-method.jpg" alt="Methodology of the Tangail study"></button><button data-full="assets/img/full/pub-tangail-lulc.jpg" data-cap="Figure 2. Condition of Bongshai Canal in 1993, 2003, 2013 and 2023"><img loading="lazy" src="assets/img/thumb/pub-tangail-lulc.jpg" alt="Figure 2. Condition of Bongshai Canal in 1993, 2003, 2013 and 2023"></button></div>
+<details><summary>Summary</summary><p>Questionnaire surveys, KIIs and PRA in Tangail show how canal filling and land use change disrupt natural water flow and worsen flooding. Only 27% of respondents knew of EbA measures; the paper recommends reforestation, wetland restoration and community-led resource management.</p></details></div></div></li>
 </ol>
 <h4>Poster</h4>
 <ol class="pubs" start="6">
-<li><b>Abtahee, M.</b>, and Islam, A. A. (2022). Storm surge and excessive precipitation induced flood and water logging mitigation strategy focusing on the urban vulnerable community of Khulna City. National Poster Presentation Competition "Building a Climate Resilient City", GIZ and Khulna City Corporation. <span class="st">Champion</span></li>
+<li><div class="pubrow"><button class="cover land" data-full="assets/img/full/pub-poster.jpg" data-cap="Poster: flood and waterlogging mitigation strategy for the vulnerable communities of Khulna City"><img loading="lazy" src="assets/img/thumb/pub-poster.jpg" alt="Poster: flood and waterlogging mitigation strategy for the vulnerable communities of Khulna City"></button><div><b>Abtahee, M.</b>, and Islam, A. A. (2022). Storm surge and excessive precipitation induced flood and water logging mitigation strategy focusing on the urban vulnerable community of Khulna City. National Poster Presentation Competition "Building a Climate Resilient City", GIZ and Khulna City Corporation. <span class="st">Champion</span></div></div></li>
 </ol>
 </div></section>
 
@@ -597,7 +815,7 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 </div></section>
 </main>
 
-<footer>© 2026 Muhallil Abtahee. Last updated November 2026.</footer>
+<footer>© 2026 Muhallil Abtahee. Last updated December 2026.</footer>
 
 <dialog id="lb" aria-label="Photo viewer">
 <img id="lbimg" alt="">
@@ -612,7 +830,7 @@ footer{padding:34px 0 50px;text-align:center;font:14px Inter,sans-serif;color:va
 const A=[
 {t:"APAC Watershed Congress 2023",w:"Metro Manila, Philippines, October 2023",p:[["apac-present-1","Presenting at the Congress"],["apac-present-2","Presenting the Khulna flash flood study"],["apac-present-3","Session 2: Climate Resilience and Sustainable Watershed Management"],["apac-group","With fellow presenters"]]},
 {t:"SHITAL urban heat case study",w:"Bagerhat, September to November 2026",p:[["shital-me-1","Measuring classroom surface temperatures with a thermal camera"],["shital-me-2","Thermal camera imaging on a school rooftop"],["shital-me-5","Thermal imaging of classroom walls"],["shital-me-6","Thermal imaging inside a classroom"],["shital-me-7","Thermal imaging of a neighbouring building"],["shital-me-8","Classroom thermal survey"],["shital-bdrcs","Consultation with the Red Crescent, Bagerhat Unit"],["shital-uno","Project briefing to the Upazila Nirbahi Officer, Bagerhat Sadar"],["shital-headteacher","Meeting the head teacher of Suveccha Government Primary School"],["shital-school","School visit, Suveccha Government Primary School"],["shital-logger","Installing a classroom data logger"],["shital-coating","Cool-roof coating at Nagerbazar Government Primary School"]]},
-{t:"UTMIDP master plans",w:"LGED, Kaliganj, Fakirhat and Dumki, 2024 to 2025",p:[["fakirhat-pra-me","Facilitating a PRA session, Fakirhat"],["gov-kaliganj","Meeting at the LGED office, Kaliganj"],["lged-2","Review meeting at LGED"],["lged-1","Meeting at LGED with the Project Director and the BUET technical support team"],["lged-3","Presentation at LGED"],["fakirhat-3","PRA session, Fakirhat"],["fakirhat-4","PRA session, Fakirhat"],["utmidp-1","Project meeting"],["utmidp-2","Project meeting"]]},
+{t:"UTMIDP master plans",w:"LGED, Kaliganj, Fakirhat and Dumki, 2024 to 2025",p:[["ut-ws-kaliganj","Transport safety workshop, Kaliganj, May 2025"],["ut-ws-fakirhat","Transport safety workshop, Fakirhat, May 2025"],["ut-ws-dumki","Transport safety workshop, Dumki, April 2025"],["fakirhat-pra-me","Facilitating a PRA session, Fakirhat"],["ut-pra-women","PRA session with women participants, Fakirhat"],["ut-pra-mapping","Participatory mapping, Fakirhat"],["ut-lged-pd","Meeting at LGED with the Project Director and the BUET technical support team, August 2024"],["ut-lged-tst","Review meeting at LGED, February 2025"],["ut-3d-meeting","In-house meeting on the 3D database, April 2025"],["gov-kaliganj","Meeting at the LGED office, Kaliganj"],["lged-2","Review meeting at LGED"],["lged-1","Meeting at LGED with the Project Director and the BUET technical support team"],["lged-3","Presentation at LGED"],["fakirhat-3","PRA session, Fakirhat"],["fakirhat-4","PRA session, Fakirhat"],["utmidp-1","Project meeting"],["utmidp-2","Project meeting"]]},
 {t:"Basail and Elenga master plans: field surveys",w:"Tangail, 2023 to 2024",p:[["gov-sarak","Data collection visit to Sarak Bhaban, Tangail"],["traffic-1","Traffic count survey"],["traffic-2","Traffic count survey at a market road"],["eco-1","Validating the ecological survey with a local farmer"],["eco-2","Recording ecological survey data"],["water-1","Water resource management survey, interviewing boat operators"],["water-2","Recording survey responses"],["phys-1","Physical feature survey supervision, Basail"],["phys-2","Measuring a structure during the physical feature survey"],["socio-1","Socio-economic survey training"],["socio-2","Explaining the questionnaire to enumerators"]]},
 {t:"Basail and Elenga master plans: PRA and consultations",w:"Tangail, May to August 2023",p:[["basail-pra-me","PRA session in Basail Pourashava"],["basail-pra-hall","PRA session hall, Basail"],["pra-basail-1","Open-air PRA session, Basail"],["pra-basail-3","Mapping exercise at a PRA table, Basail"],["pra-elenga-2","PRA session in a ward, Elenga"],["pra-elenga-1","PRA session with women residents, Elenga"],["pra-elenga-5","Residents after a PRA session, Elenga"],["council-1","A councillor marking flood-prone areas on the draft map"],["council-2","Reviewing the ward map with councillors"],["council-3","Consultation on the draft plan"],["gov-elenga","Meeting with the Pourashava Executive Officer, Elenga"]]},
 {t:"GIZ CRISC ward-level public hearings",w:"Satkhira, April 2023",p:[["giz-4","Explaining the ward map"],["giz-5","Recording a resident's feedback"],["giz-3","One-to-one discussion with a resident"],["giz-6","Public hearing desk in the ward"],["giz-1","Climate Change Adaptation Learning Centre, Satkhira"],["giz-2","Public hearing notice in the ward"]]},
@@ -626,7 +844,7 @@ document.getElementById('albums').innerHTML=A.map(a=>`<div class="album"><h3>${e
 const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');
 let set=[],k=0;
 const show=()=>{const e=set[k];im.src=e.dataset.full;im.alt=e.dataset.cap||'';cap.textContent=e.dataset.cap||''};
-const open=el=>{const grp=el.closest('.pics,.gal,.fg');set=grp?[...grp.querySelectorAll('[data-full]')]:[el];k=set.indexOf(el);show();if(lb.showModal)lb.showModal();else lb.setAttribute('open','')};
+const open=el=>{const grp=el.closest('.pubrow,.pics,.gal,.fg');set=grp?[...grp.querySelectorAll('[data-full]')]:[el];k=set.indexOf(el);show();if(lb.showModal)lb.showModal();else lb.setAttribute('open','')};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-full]');if(el&&!lb.contains(el)){e.preventDefault();open(el)}});
 const step=d=>{if(set.length>1){k=(k+d+set.length)%set.length;show()}};
 document.getElementById('lbprev').onclick=()=>step(-1);
